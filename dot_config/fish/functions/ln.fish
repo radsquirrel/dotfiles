@@ -1,3 +1,3 @@
 function ln --wraps ln
-    command ln --interactive --verbose $argv
+    command ln -i -v $argv
 end

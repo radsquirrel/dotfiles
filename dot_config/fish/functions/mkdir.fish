@@ -1,3 +1,3 @@
 function mkdir --wraps mkdir
-    command mkdir --parents --verbose $argv
+    command mkdir -p -v $argv
 end
