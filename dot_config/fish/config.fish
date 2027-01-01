@@ -1,6 +1,7 @@
 function add_paths
     fish_add_path --global --move /opt/local/libexec/gnubin
     fish_add_path --global --move /opt/local/bin
+    fish_add_path --global --move /opt/homebrew/bin
     fish_add_path --global --move /opt/local/libexec/llvm-11/bin
     fish_add_path --global --move /usr/lib/ccache
     fish_add_path --global --move "$WEZTERM_EXECUTABLE_DIR"
@@ -25,7 +26,7 @@ function setup_ssh_agent
 
     set --local agent_sock "$HOME/.ssh/agent.sock"
     if set --query SSH_AUTH_SOCK; and test -S "$SSH_AUTH_SOCK"; and test "$SSH_AUTH_SOCK" != "$agent_sock"
-        command ln --symbolic --force --no-dereference "$SSH_AUTH_SOCK" "$agent_sock"
+        command ln -sfn "$SSH_AUTH_SOCK" "$agent_sock"
     end
     set --export --global SSH_AUTH_SOCK "$agent_sock"
 end
